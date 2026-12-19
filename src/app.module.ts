@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -18,6 +19,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'keyo_web',
     }),
+    // Local MongoDB for now (we'll move this to .env/ConfigModule later).
+    MongooseModule.forRoot('mongodb://localhost:27017/keyo'),
     BusinessesModule,
     UsersModule,
     AuthModule,
